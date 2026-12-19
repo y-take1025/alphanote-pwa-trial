@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>見本台レジデンス（試作）</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1c1e21">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="見本台">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{--ink:#1c1e21;--paper:#f5f2ec;--white:#fdfbf7;--line:#ddd5c8;--line2:#ebe5da;--mute:#857c73;--text:#2a2724;--gold:#a38458;--gold2:#c8b08a;--goldbg:#f1ebe0;
+ --serif:"Yu Mincho","YuMincho","Hiragino Mincho ProN","Noto Serif JP",serif;--sans:"Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans JP",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:480px;margin:0 auto;min-height:100vh;background:var(--paper)}
+.hero{background:linear-gradient(160deg,#2b2e33,#1c1e21 60%);color:#fff;padding:calc(env(safe-area-inset-top) + 34px) 24px 30px}
+.ey{font-family:Georgia,serif;font-size:10.5px;letter-spacing:.3em;color:var(--gold2);text-transform:uppercase}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:23px;line-height:1.55;letter-spacing:.06em;margin:10px 0 8px}
+.hero p{margin:0;font-size:12px;color:#cfc9c0;line-height:1.7}
+.trial{display:inline-block;margin-top:14px;font-size:10.5px;border:1px solid var(--gold);color:var(--gold2);padding:3px 9px;letter-spacing:.08em}
+.sec{padding:22px 22px 6px}
+.sec h2{font-family:var(--serif);font-weight:500;font-size:17px;letter-spacing:.08em;margin:6px 0 12px}
+.card{background:var(--white);border:1px solid var(--line2);padding:16px 16px 14px;margin-bottom:12px}
+.st{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line2);font-size:13px}
+.st:last-child{border-bottom:none}
+.st b{font-weight:500;font-size:12px;padding:3px 9px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.st b.ok{border-color:var(--gold2);background:var(--goldbg);color:#6b5330}
+.btn{display:block;width:100%;border:1px solid var(--ink);background:transparent;color:var(--ink);font-family:var(--serif);font-size:14px;letter-spacing:.1em;padding:13px;margin:10px 0 0;cursor:pointer;-webkit-appearance:none;border-radius:0}
+.btn.f{background:var(--ink);color:#f6f1e7}
+.btn:disabled{opacity:.35}
+.note{font-size:11.5px;color:var(--mute);line-height:1.75;margin:10px 0 0}
+.howto{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.howto div{border:1px solid var(--line2);background:var(--paper);padding:10px 6px;text-align:center;font-size:11px;line-height:1.5}
+.howto .n{display:block;font-family:Georgia,serif;font-size:18px;color:var(--gold);margin-bottom:4px}
+.howto i{display:inline-block;font-style:normal;border:1px solid #9c948a;background:#fff;font-size:10px;padding:2px 5px;margin:3px 0}
+textarea{width:100%;height:96px;font-size:11px;font-family:Consolas,monospace;border:1px solid var(--line);background:#fff;padding:8px;margin-top:10px}
+.log{font-size:11px;color:var(--mute);line-height:1.7;margin-top:8px;white-space:pre-wrap}
+.foot{padding:20px 22px calc(env(safe-area-inset-bottom) + 30px);font-size:10.5px;color:var(--mute);line-height:1.7}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="hero">
+  <div class="ey">For Ms. Otameshi</div>
+  <h1>お試し 様のための<br>見本台レジデンス</h1>
+  <p>ホーム画面への追加と、お知らせの届き方を試すためのページです。</p>
+  <span class="trial">試作・中身はすべて架空です</span>
+ </div>
+
+ <div class="sec">
+  <div class="ey">Status</div><h2>いまの状態</h2>
+  <div class="card">
+   <div class="st">開き方<b id="sMode">—</b></div>
+   <div class="st">端末<b id="sDev">—</b></div>
+   <div class="st">お知らせの許可<b id="sPerm">—</b></div>
+  </div>
+ </div>
+
+ <div class="sec">
+  <div class="ey">Step 1</div><h2>ホーム画面に置く</h2>
+  <div class="card">
+   <div id="addAndroid" class="hide">
+    <button class="btn f" id="bInstall">ホーム画面に追加する</button>
+    <p class="note" id="installNote">ボタンが効かないときは、Chrome の右上「︙」→「ホーム画面に追加」（または「アプリをインストール」）。</p>
+   </div>
+   <div id="addIos" class="hide">
+    <div class="howto">
+     <div><span class="n">1</span>画面の下の<br><i>共有 ⬆︎</i></div>
+     <div><span class="n">2</span><i>ホーム画面に追加</i><br>を選ぶ</div>
+     <div><span class="n">3</span>右上の<br><i>追加</i></div>
+    </div>
+    <p class="note">Safari で開いてください。追加したら、このページは閉じて、<b>ホーム画面の「見本台」アイコンから開き直します</b>。iPhone のお知らせは、アイコンから開いたときだけ使えます。</p>
+   </div>
+   <div id="added" class="hide"><p class="note" style="margin:0;color:#6b5330">ホーム画面のアイコンから開いています。次は Step 2 へ。</p></div>
+  </div>
+ </div>
+
+ <div class="sec">
+  <div class="ey">Step 2</div><h2>お知らせを受け取る</h2>
+  <div class="card">
+   <button class="btn f" id="bPerm">お知らせを許可する</button>
+   <button class="btn" id="bNow">いますぐ試しのお知らせ</button>
+   <button class="btn" id="bLater">10秒後にお知らせ（画面を消して待つ）</button>
+   <p class="note" id="permNote">iPhone は、ホーム画面のアイコンから開いたときだけ押せます。</p>
+  </div>
+ </div>
+
+ <div class="sec">
+  <div class="ey">Step 3</div><h2>閉じていても届くか</h2>
+  <div class="card">
+   <p class="note" style="margin-top:0">アプリを閉じた状態で、こちら（推進部のPC）からお知らせを送る試しです。下のボタンで出る「登録コード」をコピーして、Claude に貼ってください。</p>
+   <button class="btn" id="bSub">登録コードを出してコピー</button>
+   <textarea id="subOut" readonly class="hide"></textarea>
+  </div>
+  <div class="log" id="log"></div>
+ </div>
+
+ <div class="foot">これは営業推進部の試作です。物件・お名前・内容はすべて架空で、閲覧の記録は取っていません。登録コードは、このページの試しのお知らせを送るためだけに使います。</div>
+</div>
+
+<script>
+const VAPID_PUBLIC='BOUQ7yHQ41uJYw94zhN20UCqbxViKlCEuYJL7oGgxpw76oZL3ZEmYNeSN-sE4EdMl-5XpvxydyQ1SIBK7SViSP4';
+const $=id=>document.getElementById(id);
+const log=m=>{$('log').textContent=(new Date().toLocaleTimeString('ja-JP'))+'  '+m+'\n'+$('log').textContent};
+const ua=navigator.userAgent;
+const isIos=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+const isAndroid=/Android/.test(ua);
+const standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let reg=null,deferred=null;
+
+function setB(id,text,ok){const e=$(id);e.textContent=text;e.className=ok?'ok':''}
+function paint(){
+ setB('sMode',standalone?'ホーム画面のアイコンから':'ブラウザから',standalone);
+ setB('sDev',isIos?'iPhone':isAndroid?'Android':'パソコン',true);
+ const p=('Notification' in window)?Notification.permission:'unsupported';
+ setB('sPerm',p==='granted'?'許可済み':p==='denied'?'許可しない（設定で変更）':p==='unsupported'?(isIos&&!standalone?'アイコンから開くと使える':'この端末では使えない'):'まだ',p==='granted');
+ $('added').classList.toggle('hide',!standalone);
+ $('addIos').classList.toggle('hide',standalone||!isIos);
+ $('addAndroid').classList.toggle('hide',standalone||isIos);
+ const can=('Notification' in window)&&!!reg;
+ $('bPerm').disabled=!can||p==='granted';
+ $('bNow').disabled=!can||p!=='granted';
+ $('bLater').disabled=!can||p!=='granted';
+ $('bSub').disabled=!can||p!=='granted'||!('PushManager' in window);
+ $('permNote').classList.toggle('hide',!(isIos&&!standalone));
+}
+
+if('serviceWorker' in navigator){
+ navigator.serviceWorker.register('sw.js').then(r=>navigator.serviceWorker.ready).then(r=>{reg=r;paint()}).catch(e=>log('準備に失敗：'+e.message));
+}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;log('ホーム画面に追加できます')});
+$('bInstall').onclick=async()=>{
+ if(!deferred){log('Chrome のメニュー「︙」→「ホーム画面に追加」から追加してください');return}
+ deferred.prompt();const r=await deferred.userChoice;log(r.outcome==='accepted'?'追加しました。ホーム画面のアイコンから開き直してください':'追加をやめました');deferred=null;
+};
+window.addEventListener('appinstalled',()=>log('ホーム画面に追加されました'));
+
+$('bPerm').onclick=async()=>{
+ const p=await Notification.requestPermission();log(p==='granted'?'お知らせを許可しました':'お知らせは許可されませんでした');paint();
+};
+function show(title,body,tag){
+ return reg.showNotification(title,{body,tag,icon:'icon-192.png',badge:'icon-192.png',data:{url:'./?src=notice'}});
+}
+$('bNow').onclick=()=>{show('見本台レジデンス','担当の小西から返事が届いています','reply').then(()=>log('お知らせを出しました'))};
+$('bLater').onclick=()=>{log('10秒後に出します。画面を消して待ってください');setTimeout(()=>show('見本台レジデンス','明日 13:00 のご来場をお待ちしています','visit').then(()=>log('10秒後のお知らせを出しました')),10000)};
+
+function b64u(s){const p='='.repeat((4-s.length%4)%4);const b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))}
+$('bSub').onclick=async()=>{
+ try{
+  let s=await reg.pushManager.getSubscription();
+  if(!s) s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID_PUBLIC)});
+  const code=JSON.stringify({endpoint:s.endpoint});
+  $('subOut').value=code;$('subOut').classList.remove('hide');
+  try{await navigator.clipboard.writeText(code);log('登録コードをコピーしました。Claude に貼ってください')}catch(e){$('subOut').select();log('登録コードを長押しでコピーしてください')}
+ }catch(e){log('登録に失敗：'+e.message)}
+};
+if(new URLSearchParams(location.search).get('src')==='notice') log('お知らせから開きました');
+paint();
+</script>
+</body>
+</html>
